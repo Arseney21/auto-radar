@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUTO RADAR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101114;color:white;font-family:Arial,sans-serif;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:#ff6b25}
+.status{color:#65d69a;font-size:12px}
+h1{font-size:29px;margin-top:35px}
+p{color:#92949d}
+.card{background:#1b1d22;border:1px solid #30323a;border-radius:17px;padding:18px;margin-top:18px}
+label{display:block;color:#a8aab3;font-size:13px;margin:14px 0 8px}
+input,select{width:100%;padding:14px;border:1px solid #393b43;background:#111216;color:white;border-radius:10px;font-size:15px}
+button{width:100%;padding:16px;border:0;border-radius:11px;background:#ff6b25;color:white;font-size:16px;font-weight:bold;margin-top:20px}
+.pill{display:inline-block;padding:9px 13px;background:#292b31;border-radius:9px;margin:4px;font-size:13px}
+footer{text-align:center;color:#666;font-size:12px;margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">AUTO <span>RADAR</span></div>
+<div class="status">● СИСТЕМА</div>
+</header>
+
+<h1>Поиск автомобилей</h1>
+<p>Находи интересные предложения раньше других.</p>
+
+<div class="card">
+<label>Регион</label>
+<select id="region">
+<option>Новосибирск и область</option>
+</select>
+
+<label>Марка автомобиля</label>
+<input id="brand" placeholder="Например, Toyota">
+
+<label>Модель</label>
+<input id="model" placeholder="Например, Corolla">
+
+<label>Цена от, ₽</label>
+<input id="min" type="number" placeholder="100000">
+
+<label>Цена до, ₽</label>
+<input id="max" type="number" placeholder="1000000">
+
+<label>Площадки</label>
+<div>
+<span class="pill">Авито</span>
+<span class="pill">Дром</span>
+<span class="pill">Авто.ру</span>
+</div>
+
+<button onclick="saveSettings()">Сохранить настройки</button>
+</div>
+
+<div class="card">
+<h3>Мои настройки</h3>
+<p id="result">Настройки ещё не сохранены.</p>
+</div>
+
+<footer>AUTO RADAR © 2026</footer>
+
+<script>
+function saveSettings(){
+const data={
+region:document.getElementById('region').value,
+brand:document.getElementById('brand').value,
+model:document.getElementById('model').value,
+min:document.getElementById('min').value,
+max:document.getElementById('max').value
+};
+localStorage.setItem('autoRadarSettings',JSON.stringify(data));
+document.getElementById('result').innerText=
+'Регион: '+data.region+
+' | Марка: '+(data.brand||'Любая')+
+' | Модель: '+(data.model||'Любая')+
+' | Цена: '+(data.min||'0')+' — '+(data.max||'без ограничения')+' ₽';
+}
+</script>
+</body>
+</html>
